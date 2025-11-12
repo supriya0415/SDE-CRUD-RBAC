@@ -1,0 +1,15 @@
+{
+  "name": "Employee",
+  "tableName": "employees",
+  "fields": [
+    { "name": "name", "type": "string", "required": true },
+    { "name": "age", "type": "integer" },
+    { "name": "isActive", "type": "boolean", "default": true }
+  ],
+  "ownerField": "ownerId",
+  "rbac": {
+    "Admin": ["all"],
+    "Manager": ["create", "read", "update"],
+    "Viewer": ["read"]
+  }
+}

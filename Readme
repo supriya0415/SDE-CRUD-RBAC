@@ -1,0 +1,154 @@
+
+# 🧠 Auto-Generated CRUD + RBAC Platform
+
+
+## 📘 Overview
+
+This project implements an **Auto-Generated CRUD + Role-Based Access Control (RBAC)** system using **Node.js (TypeScript)** and a lightweight **frontend (HTML, CSS, JS)**.
+The backend dynamically generates REST endpoints based on published models and enforces access permissions via JWT-based role validation.
+The frontend provides a clean dashboard to visually test all CRUD operations.
+
+## ⚙️ Key Features
+
+✅ Dynamic model publishing via Admin
+✅ Role-based API control using JWT
+✅ Auto CRUD generation for published models
+✅ Live backend status indicator (green/red)
+✅ Responsive frontend with login, create, list actions
+✅ Complete Postman test collection
+
+---
+
+## 🧩 Folder Structure
+
+```
+sde-crud-rbac/
+├─ backend/
+│  ├─ package.json
+│  ├─ tsconfig.json
+│  ├─ src/
+│  │  ├─ server.ts
+│  │  ├─ app.ts
+│  │  ├─ models/
+│  │  │  └─ (generated JSON files saved here, e.g., Product.json)
+│  │  ├─ dynamic/
+│  │  │  ├─ modelManager.ts
+│  │  │  ├─ routeGenerator.ts
+│  │  ├─ middleware/
+│  │  │  ├─ auth.ts
+│  │  │  └─ rbac.ts
+│  │  ├─ controllers/
+│  │  │  └─ adminController.ts
+│  │  └─ tests/
+│  │     └─ routes.test.ts
+│  └─ db.sqlite (auto)
+├─ frontend/
+│  ├─ package.json
+│  ├─ index.html
+│  ├─ style.css
+│  ├─ script.js
+│  └─src/
+│     ├─ main.tsx
+│     ├─ App.tsx
+│     ├─ pages/
+│     │  ├─ AdminDashboard.tsx
+│     │  └─ ModelEditor.tsx
+│     └─ components/
+│        └─ DynamicForm.tsx
+├─ README.md
+---
+
+## 🚀 Setup Instructions
+
+### 🖥 Backend
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+Then visit: **[http://localhost:5000/health](http://localhost:5000/health)**
+
+Expected output:
+
+```json
+{"status":"ok"}
+```
+
+### 🌐 Frontend
+
+Open `frontend/index.html` directly in your browser
+or run:
+
+```bash
+cd frontend
+npx live-server
+```
+
+---
+
+## 🧪 API Testing (Postman)
+
+| Step | Request               | Role         | Expected                |
+| ---- | --------------------- | ------------ | ----------------------- |
+| 1️⃣  | GET `/health`         | Public       | `{status: "ok"}`        |
+| 2️⃣  | POST `/login`         | Admin        | JWT token issued        |
+| 3️⃣  | POST `/admin/publish` | Admin        | Product model published |
+| 4️⃣  | POST `/api/product`   | Admin        | Product created         |
+| 5️⃣  | GET `/api/product`    | Admin/Viewer | List of products        |
+| 6️⃣  | POST `/api/product`   | Viewer       | `403 Forbidden` ✅       |
+
+---
+
+## 🧠 Design Choices
+
+* **Dynamic JSON Models:** Admin can define data schemas via API
+* **RBAC Enforcement:** JWT middleware validates user roles
+* **Frontend Simplicity:** Lightweight vanilla JS for clarity
+* **Reusability:** Modular TypeScript backend for easy extension
+
+---
+
+## 🧩 Tech Stack
+
+**Backend:** Node.js, Express, TypeScript, JWT
+**Frontend:** HTML, CSS, JavaScript
+**Testing:** Postman
+**Version Control:** Git
+
+---
+
+## 🖼️ Demonstration Screenshots
+
+| Screenshot                                                          | Description                                        |
+| ------------------------------------------------------------------- | -------------------------------------------------- |
+| ![Backend Running](./Screenshot%202025-11-01%20153248.png)          | Backend successfully running on port 5000          |
+| ![Postman Health Check](./Screenshot%202025-11-01%2017107.png)      | `/health` endpoint returning status OK             |
+| ![Postman Admin Login](./Screenshot%202025-11-01%20172727.png)      | Admin login generating JWT token                   |
+| ![Frontend Product Listing](./Screenshot%202025-11-01%20173015.png) | Product list rendered on frontend                  |
+| ![Frontend UI](./Screenshot%202025-11-01%20173731.png)              | Responsive frontend dashboard with CRUD operations |
+
+---
+
+## 🏁 How to Run the Complete System
+
+1. Start backend:
+
+   ```bash
+   cd backend
+   npm run dev
+   ```
+
+2. Open frontend:
+
+   * `frontend/index.html` directly
+     or
+   * `npx live-server`
+
+3. Test APIs in Postman or via UI.
+
+4. Use roles **Admin** and **Viewer** to verify RBAC functionality.
+
+---
+

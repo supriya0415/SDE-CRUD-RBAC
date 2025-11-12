@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SDE CRUD + RBAC Platform</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"
+      defer
+    ></script>
+  </head>
+
+  <body>
+    <header>
+      <h1>⚙️ Auto-Generated CRUD + RBAC Platform</h1>
+      <p>Visual interface to interact with your backend APIs</p>
+
+      <div id="status-indicator">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Checking server...</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Login Card -->
+      <div class="card">
+        <h2><i data-lucide="user"></i> Login</h2>
+        <div class="form-group">
+          <label>Username</label>
+          <input id="username" type="text" value="alice" />
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="role">
+            <option value="Admin">Admin</option>
+            <option value="Viewer">Viewer</option>
+          </select>
+        </div>
+        <button id="loginBtn">Login</button>
+        <p id="loginStatus">Not logged in</p>
+      </div>
+
+      <!-- Product Actions -->
+      <div id="actions-section" class="hidden">
+        <div class="card">
+          <h2><i data-lucide="database"></i> Publish Model</h2>
+          <p>Define Product model with fields and RBAC roles.</p>
+          <button id="publishBtn">Publish Model (Admin)</button>
+        </div>
+
+        <div class="card">
+          <h2><i data-lucide="package-plus"></i> Create Product</h2>
+          <input id="productName" placeholder="Product name" />
+          <input id="productPrice" placeholder="Product price" type="number" />
+          <button id="createBtn">Create</button>
+        </div>
+
+        <div class="card">
+          <h2><i data-lucide="list"></i> List Products</h2>
+          <button id="listBtn">List Products</button>
+          <pre id="productList"></pre>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Developed by <b>Supriya Yadav</b> • CRUD + RBAC Demo</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

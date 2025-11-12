@@ -1,0 +1,23 @@
+{
+  "name": "Product",
+  "fields": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "price",
+      "type": "number"
+    }
+  ],
+  "ownerField": "ownerId",
+  "rbac": {
+    "Admin": [
+      "all"
+    ],
+    "Viewer": [
+      "read"
+    ]
+  }
+}
